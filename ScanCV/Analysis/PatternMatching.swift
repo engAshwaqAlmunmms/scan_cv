@@ -47,7 +47,7 @@ extension String {
 
     /// Trims spaces and the separators left over when dates or labels are cut out.
     var tidied: String {
-        replacingOccurrences(of: "()", with: "").replacingOccurrences(of: "( )", with: "")
+        replacingOccurrences(of: "\\(\\s*\\)", with: "", options: .regularExpression)
             .trimmingCharacters(in: CharacterSet.whitespacesAndNewlines.union(CharacterSet(charactersIn: "|,،;؛:-–—•·/")))
     }
 
