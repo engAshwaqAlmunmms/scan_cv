@@ -1,0 +1,36 @@
+name: Screenshots
+
+# Runs only for this branch name, and commits real simulator screenshots back to it.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    if: startsWith(github.head_ref, 'feature/readme-screenshots') && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build -project ScanCV.xcodeproj -scheme ScanCV -destination "generic/platform=iOS Simulator" \
+            -derivedDataPath build ARCHS=arm64 CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { python3 scripts/ci_report.py build.log; exit 1; }
+      - name: Capture
+        run: bash scripts/screenshots.sh build/Build/Products/Debug-iphonesimulator/ScanCV.app docs/screenshots
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots
+          git diff --cached --quiet || { git commit -m "Update screenshots"; git push; }
