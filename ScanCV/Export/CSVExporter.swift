@@ -14,7 +14,7 @@ enum CSVExporter {
         case .experience:
             var table = self.table(profile.experience)
             table[0].insert(tr("I still work here"), at: 7)
-            for (index, job) in profile.experience.enumerated() { table[index + 1].insert(tr(job.isCurrent ? "Yes" : "No"), at: 7) }
+            for (index, job) in profile.experience.enumerated() { table[index + 1].insert(job.isCurrent ? tr("Yes") : tr("No"), at: 7) }
             return table
         case .education: return table(profile.education)
         case .skills:

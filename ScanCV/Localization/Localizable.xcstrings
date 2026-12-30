@@ -970,6 +970,23 @@
         }
       }
     },
+    "Created": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Created"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تاريخ الإنشاء"
+          }
+        }
+      }
+    },
     "Credential ID": {
       "extractionState": "manual",
       "localizations": {
@@ -2330,19 +2347,19 @@
         }
       }
     },
-    "No CVs yet": {
+    "No": {
       "extractionState": "manual",
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "No CVs yet"
+            "value": "No"
           }
         },
         "ar": {
           "stringUnit": {
             "state": "translated",
-            "value": "لا توجد سير ذاتية بعد"
+            "value": "لا"
           }
         }
       }
@@ -4060,6 +4077,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "سنوات الخبرة"
+          }
+        }
+      }
+    },
+    "Yes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yes"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نعم"
           }
         }
       }

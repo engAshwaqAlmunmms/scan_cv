@@ -145,7 +145,7 @@ struct PDFExporter {
         return style
     }
 
-    private func add(_ value: String, to text: NSMutableAttributedString, size: CGFloat = 10.5, weight: UIFont.Weight = .regular, color: UIColor = ink,
+    private func add(_ value: String, to text: NSMutableAttributedString, size: CGFloat = 10.5, weight: UIFont.Weight = .regular, color: UIColor = PDFExporter.ink,
                      before: CGFloat = 0, after: CGFloat = 3, direction: AppLanguage? = nil, link: String? = nil, keepsWithNext: Bool = false) {
         guard !value.isEmpty else { return }
         let own = direction ?? (value.isMostlyArabic ? .ar : .en)
