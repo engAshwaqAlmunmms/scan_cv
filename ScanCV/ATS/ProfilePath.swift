@@ -46,7 +46,7 @@ extension MasterProfile {
         case .experience:
             return experience.map { job in
                 switch key {
-                case "current": return tr(job.isCurrent ? "Yes" : "No", in: .en)
+                case "current": return job.isCurrent ? tr("Yes", in: .en) : tr("No", in: .en)
                 case "duties": return job.fullDescription
                 default: return value(job, key)
                 }
