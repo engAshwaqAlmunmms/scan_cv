@@ -17,13 +17,7 @@ struct HomeView: View {
         }
         .background(Theme.background)
         .navigationTitle("Scan CV")
-        .navigationDestination(item: $opened) { resume in
-            if let profile = resume.draftProfile {
-                Form { ProfileForm(profile: .constant(profile)) }.navigationTitle(tr("Your CV"))
-            } else {
-                AnalysisView(resume: resume)
-            }
-        }
+        .navigationDestination(item: $opened) { ResumeDetailView(resume: $0) }
         .onOpenURL { if $0.isFileURL { add($0) } }
         .alert(tr("The file wasn't added"), isPresented: Binding(get: { problem != nil }, set: { if !$0 { problem = nil } })) {
             Button(tr("OK")) {}
@@ -34,5 +28,18 @@ struct HomeView: View {
 
     private func add(_ url: URL) {
         do { opened = try store.importResume(from: url) } catch { problem = error.localizedDescription }
+    }
+}
+
+/// Opens a CV at the right step: its results when it has any, otherwise the analysis.
+struct ResumeDetailView: View {
+    let resume: ResumeRecord
+
+    var body: some View {
+        if resume.draft != nil {
+            ReviewView(resume: resume).id(resume.analyzedAt)
+        } else {
+            AnalysisView(resume: resume)
+        }
     }
 }

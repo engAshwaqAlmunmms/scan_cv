@@ -4,6 +4,7 @@ import SwiftUI
 struct AnalysisView: View {
     let resume: ResumeRecord
     @Environment(AppStore.self) private var store
+    @Environment(\.dismiss) private var dismiss
     @State private var phase = Phase.ready
     @State private var task: Task<Void, Never>?
 
@@ -67,7 +68,9 @@ struct AnalysisView: View {
                         if case .working(let current, _) = phase, step >= current { phase = .working(step, progress) }
                     }
                 }
+                let isRepeat = resume.draft != nil
                 store.finishAnalysis(of: resume, with: result)
+                if isRepeat { dismiss() }
             } catch is CancellationError {
                 phase = .ready
             } catch {
