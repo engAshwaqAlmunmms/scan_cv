@@ -4,7 +4,8 @@ import json, pathlib, re, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 catalog = json.loads((root / "ScanCV/Localization/Localizable.xcstrings").read_text())["strings"]
-pattern = re.compile(r'(?:\btr\(|\blabel(?:: |\()|\btitleKey: )"((?:[^"\\]|\\.)*)"')
+# Finds tr("…"), label: "…", label("…") and the title cases of enums.
+pattern = re.compile(r'(?:\btr\(|\blabel(?:: |\()|^        case \.\w+: (?="[A-Z]))"((?:[^"\\]|\\.)+)"', re.M)
 used = set()
 for path in (root / "ScanCV").rglob("*.swift"):
     used |= {m.replace('\\"', '"').replace("\\n", "\n") for m in pattern.findall(path.read_text())}
