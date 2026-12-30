@@ -44,34 +44,34 @@ enum JSONExporter {
         func list(_ fields: [Field]) -> [String] { fields.map(\.value).filter { !$0.isEmpty } }
         let meta: Document.Meta = Document.Meta(schemaVersion: MasterProfile.currentSchema, exportedAt: date.ISO8601Format(), generator: "Scan CV")
         let basics: Document.Basics = .init(name: person.fullName.value, firstName: person.firstName.value, middleName: person.middleName.value, lastName: person.lastName.value,
-                          label: summary.headline.value, email: person.email.value, phone: person.phone.value, url: person.website.value,
-                          portfolio: person.portfolio.value, summary: summary.summary.value, currentTitle: summary.currentTitle.value,
-                          currentEmployer: summary.currentEmployer.value, yearsOfExperience: summary.totalYears.value,
-                          specialization: summary.specialization.value, professionalFields: summary.domains.value,
-                          location: .init(address: person.address.value, city: person.city.value, country: person.country.value),
-                          profiles: [("LinkedIn", person.linkedIn.value), ("GitHub", person.gitHub.value)].filter { !$0.1.isEmpty }.map { .init(network: $0.0, url: $0.1) })
+                      label: summary.headline.value, email: person.email.value, phone: person.phone.value, url: person.website.value,
+                      portfolio: person.portfolio.value, summary: summary.summary.value, currentTitle: summary.currentTitle.value,
+                      currentEmployer: summary.currentEmployer.value, yearsOfExperience: summary.totalYears.value,
+                      specialization: summary.specialization.value, professionalFields: summary.domains.value,
+                      location: .init(address: person.address.value, city: person.city.value, country: person.country.value),
+                      profiles: [("LinkedIn", person.linkedIn.value), ("GitHub", person.gitHub.value)].filter { !$0.1.isEmpty }.map { .init(network: $0.0, url: $0.1) })
         let work: [Document.Work] = profile.experience.map { job in
-                .init(position: job.jobTitle.value, name: job.company.value, employmentType: job.employmentType.value, location: job.location.value,
-                      country: job.country.value, startDate: job.start.value, endDate: job.isCurrent ? "" : job.end.value, isCurrent: job.isCurrent,
-                      summary: job.details.value, responsibilities: list(job.responsibilities), highlights: list(job.achievements), technologies: list(job.technologies))
-            }
+            .init(position: job.jobTitle.value, name: job.company.value, employmentType: job.employmentType.value, location: job.location.value,
+                  country: job.country.value, startDate: job.start.value, endDate: job.isCurrent ? "" : job.end.value, isCurrent: job.isCurrent,
+                  summary: job.details.value, responsibilities: list(job.responsibilities), highlights: list(job.achievements), technologies: list(job.technologies))
+        }
         let education: [Document.Study] = profile.education.map { item in
-                .init(studyType: item.degree.value, area: item.major.value, institution: item.institution.value, country: item.country.value, city: item.city.value,
-                      startDate: item.start.value, endDate: item.graduation.value, score: item.gpa.value, scoreScale: item.gpaScale.value, notes: item.notes.value)
-            }
+            .init(studyType: item.degree.value, area: item.major.value, institution: item.institution.value, country: item.country.value, city: item.city.value,
+                  startDate: item.start.value, endDate: item.graduation.value, score: item.gpa.value, scoreScale: item.gpaScale.value, notes: item.notes.value)
+        }
         let skills: [Document.SkillGroup] = SkillCategory.allCases.filter { $0 != .languages }.compactMap { category in
-                let names = profile.skills.filter { $0.category == category }.map(\.name.value)
-                return names.isEmpty ? nil : .init(name: category.title(in: .en), keywords: names)
-            }
+            let names = profile.skills.filter { $0.category == category }.map(\.name.value)
+            return names.isEmpty ? nil : .init(name: category.title(in: .en), keywords: names)
+        }
         let languages: [Document.Language] = profile.skills.filter { $0.category == .languages }.map { .init(language: $0.name.value, fluency: $0.level.value) }
         let certificates: [Document.Certificate] = profile.certifications.map { item in
-                .init(name: item.name.value, issuer: item.issuer.value, date: item.issued.value, expiryDate: item.expires.value, credentialId: item.credentialID.value, url: item.url.value)
-            }
+            .init(name: item.name.value, issuer: item.issuer.value, date: item.issued.value, expiryDate: item.expires.value, credentialId: item.credentialID.value, url: item.url.value)
+        }
         let projects: [Document.ProjectItem] = profile.projects.map { item in
-                .init(name: item.name.value, description: item.details.value, role: item.role.value, date: item.date.value, url: item.url.value, keywords: list(item.technologies))
-            }
+            .init(name: item.name.value, description: item.details.value, role: item.role.value, date: item.date.value, url: item.url.value, keywords: list(item.technologies))
+        }
         let additional: Document.Additional = .init(courses: list(profile.additional.courses), publications: list(profile.additional.publications), awards: list(profile.additional.awards),
-                              volunteer: list(profile.additional.volunteering), memberships: list(profile.additional.memberships), activities: list(profile.additional.activities))
+                          volunteer: list(profile.additional.volunteering), memberships: list(profile.additional.memberships), activities: list(profile.additional.activities))
         let customFields: [Document.Custom] = profile.custom.map { .init(name: $0.name.value, value: $0.value.value) }
         return Document(meta: meta, basics: basics, work: work, education: education, skills: skills, languages: languages,
                         certificates: certificates, projects: projects, additional: additional, customFields: customFields)
