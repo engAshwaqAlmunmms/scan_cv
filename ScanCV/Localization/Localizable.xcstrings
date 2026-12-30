@@ -86,6 +86,23 @@
         }
       }
     },
+    "Add your CV": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add your CV"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف سيرتك الذاتية"
+          }
+        }
+      }
+    },
     "Additional information": {
       "extractionState": "manual",
       "localizations": {
@@ -269,6 +286,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "سجل التعديلات"
+          }
+        }
+      }
+    },
+    "Choose a file": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a file"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اختيار ملف"
           }
         }
       }
@@ -851,6 +885,23 @@
         }
       }
     },
+    "Home": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرئيسية"
+          }
+        }
+      }
+    },
     "I still work here": {
       "extractionState": "manual",
       "localizations": {
@@ -1157,6 +1208,40 @@
         }
       }
     },
+    "Next page": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next page"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصفحة التالية"
+          }
+        }
+      }
+    },
+    "No text was found in this file. If it's a scan, try a clearer copy.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No text was found in this file. If it's a scan, try a clearer copy."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم نجد نصاً في هذا الملف. إذا كان ممسوحاً ضوئياً فجرّب نسخة أوضح."
+          }
+        }
+      }
+    },
     "Not found": {
       "extractionState": "manual",
       "localizations": {
@@ -1221,6 +1306,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "حسناً"
+          }
+        }
+      }
+    },
+    "PDF, DOCX or DOC, up to 25 MB": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF, DOCX or DOC, up to 25 MB"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملف PDF أو DOCX أو DOC، حتى 25 ميجابايت"
           }
         }
       }
@@ -1306,6 +1408,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "حتى الآن"
+          }
+        }
+      }
+    },
+    "Previous page": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous page"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصفحة السابقة"
           }
         }
       }
@@ -1514,6 +1633,23 @@
         }
       }
     },
+    "Scan a paper CV": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan a paper CV"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسح سيرة ورقية"
+          }
+        }
+      }
+    },
     "Show empty fields: %d": {
       "extractionState": "manual",
       "localizations": {
@@ -1680,6 +1816,108 @@
           "stringUnit": {
             "state": "translated",
             "value": "التقنيات المستخدمة"
+          }
+        }
+      }
+    },
+    "The file wasn't added": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file wasn't added"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُضَف الملف"
+          }
+        }
+      }
+    },
+    "The scanned pages couldn't be read on this device. Try a clearer copy or a text file.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The scanned pages couldn't be read on this device. Try a clearer copy or a text file."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّرت قراءة الصفحات الممسوحة على هذا الجهاز. جرّب نسخة أوضح أو ملفاً نصياً."
+          }
+        }
+      }
+    },
+    "This file can't be read. It may be damaged. Open it in its original app and export it again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file can't be read. It may be damaged. Open it in its original app and export it again."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّرت قراءة الملف، وقد يكون تالفاً. افتحه في تطبيقه الأصلي وصدّره من جديد."
+          }
+        }
+      }
+    },
+    "This file is larger than 25 MB. Export a smaller copy and try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file is larger than 25 MB. Export a smaller copy and try again."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حجم الملف أكبر من 25 ميجابايت. صدّر نسخة أصغر وحاول مرة أخرى."
+          }
+        }
+      }
+    },
+    "This file is protected with a password. Remove the password and try again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file is protected with a password. Remove the password and try again."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الملف محمي بكلمة مرور. أزلها وحاول مرة أخرى."
+          }
+        }
+      }
+    },
+    "This file type isn't supported. Choose a PDF, DOCX or DOC file.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This file type isn't supported. Choose a PDF, DOCX or DOC file."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نوع الملف غير مدعوم. اختر ملف PDF أو DOCX أو DOC."
           }
         }
       }
@@ -1888,6 +2126,23 @@
         }
       }
     },
+    "Your CV": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your CV"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيرتك الذاتية"
+          }
+        }
+      }
+    },
     "Your changes could not be saved. %@": {
       "extractionState": "manual",
       "localizations": {
@@ -1952,6 +2207,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "دورك في المشروع"
+          }
+        }
+      }
+    },
+    "Zoom in": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom in"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تكبير"
+          }
+        }
+      }
+    },
+    "Zoom out": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom out"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصغير"
           }
         }
       }

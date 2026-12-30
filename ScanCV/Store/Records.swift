@@ -13,6 +13,54 @@ final class ProfileRecord {
     }
 }
 
+/// An uploaded CV and what was read from it.
+@Model
+final class ResumeRecord {
+    enum Status: String {
+        case imported, analyzed, failed
+    }
+
+    @Attribute(.unique) var id: UUID
+    var fileName: String
+    var byteCount: Int
+    var importedAt: Date
+    var analyzedAt: Date?
+    var statusCode: String
+    var failure: String?
+    var engineCode: String?
+    var usedOCR = false
+    var fieldCount = 0
+    /// The analysis exactly as it was produced, kept so edits never hide the original reading.
+    var original: Data?
+    /// The analysis with the user's edits.
+    var draft: Data?
+
+    init(id: UUID = UUID(), fileName: String, byteCount: Int) {
+        self.id = id
+        self.fileName = fileName
+        self.byteCount = byteCount
+        importedAt = .now
+        statusCode = Status.imported.rawValue
+    }
+
+    var status: Status {
+        get { Status(rawValue: statusCode) ?? .imported }
+        set { statusCode = newValue.rawValue }
+    }
+
+    var kind: DocumentKind? { DocumentKind(rawValue: (fileName as NSString).pathExtension.lowercased()) }
+    var fileURL: URL { AppFolders.resumes.appending(path: id.uuidString).appending(path: fileName) }
+
+    var sizeText: String {
+        byteCount.formatted(.byteCount(style: .file).locale(AppLanguage.current.locale))
+    }
+
+    var draftProfile: MasterProfile? {
+        get { draft.flatMap { try? JSONDecoder().decode(MasterProfile.self, from: $0) } }
+        set { draft = newValue.flatMap { try? JSONEncoder().encode($0) } }
+    }
+}
+
 /// A copy of the profile as it was before a change, so nothing is ever lost silently.
 @Model
 final class ProfileRevision {

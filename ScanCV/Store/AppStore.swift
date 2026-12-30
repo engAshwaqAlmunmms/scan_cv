@@ -9,6 +9,7 @@ final class AppStore {
     private(set) var profile = MasterProfile()
     private(set) var profileUpdatedAt: Date?
     private(set) var revisions: [ProfileRevision] = []
+    private(set) var resumes: [ResumeRecord] = []
     /// Set when saving fails, and shown to the user.
     var saveError: String?
 
@@ -16,7 +17,7 @@ final class AppStore {
     @ObservationIgnored var context: ModelContext { container.mainContext }
 
     init(inMemory: Bool = false) throws {
-        let schema = Schema([ProfileRecord.self, ProfileRevision.self])
+        let schema = Schema([ProfileRecord.self, ProfileRevision.self, ResumeRecord.self])
         let configuration: ModelConfiguration
         if inMemory {
             configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
@@ -34,6 +35,7 @@ final class AppStore {
             profileUpdatedAt = record.updatedAt
         }
         reloadRevisions()
+        reloadResumes()
     }
 
     private func reloadRevisions() {
@@ -68,6 +70,56 @@ final class AppStore {
         updateProfile(old, reason: .restored)
     }
 
+    // MARK: CVs
+
+    private func reloadResumes() {
+        resumes = (try? context.fetch(FetchDescriptor<ResumeRecord>(sortBy: [SortDescriptor(\.importedAt, order: .reverse)]))) ?? []
+    }
+
+    /// Checks a file and keeps a protected copy of it inside the app.
+    func importResume(from source: URL) throws -> ResumeRecord {
+        let hasAccess = source.startAccessingSecurityScopedResource()
+        defer { if hasAccess { source.stopAccessingSecurityScopedResource() } }
+        try DocumentReader.validate(source)
+
+        let size = try source.resourceValues(forKeys: [.fileSizeKey]).fileSize ?? 0
+        let record = ResumeRecord(fileName: source.lastPathComponent, byteCount: size)
+        let folder = try AppFolders.folder("Resumes/\(record.id.uuidString)", protection: .complete)
+        do {
+            try FileManager.default.copyItem(at: source, to: record.fileURL)
+            try FileManager.default.setAttributes([.protectionKey: FileProtectionType.complete], ofItemAtPath: record.fileURL.path)
+            context.insert(record)
+            try context.save()
+        } catch {
+            context.rollback()
+            try? FileManager.default.removeItem(at: folder)
+            throw error
+        }
+        reloadResumes()
+        return record
+    }
+
+    func save() {
+        do {
+            try context.save()
+            reloadResumes()
+        } catch {
+            report(error)
+        }
+    }
+
+    func delete(_ resume: ResumeRecord) {
+        let folder = resume.fileURL.deletingLastPathComponent()
+        context.delete(resume)
+        do {
+            try context.save()
+            try? FileManager.default.removeItem(at: folder)
+            reloadResumes()
+        } catch {
+            report(error)
+        }
+    }
+
     func report(_ error: Error) {
         context.rollback()
         saveError = tr("Your changes could not be saved. %@", error.localizedDescription)
@@ -76,6 +128,8 @@ final class AppStore {
 
 /// Folders for the user's data, encrypted by iOS while the device is locked.
 enum AppFolders {
+    static var resumes: URL { URL.applicationSupportDirectory.appending(path: "Resumes", directoryHint: .isDirectory) }
+
     static func database() throws -> URL { try folder("Database", protection: .completeUntilFirstUserAuthentication) }
 
     static func folder(_ name: String, protection: FileProtectionType) throws -> URL {
