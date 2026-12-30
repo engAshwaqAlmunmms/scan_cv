@@ -99,6 +99,26 @@ final class AppStore {
         return record
     }
 
+    func finishAnalysis(of resume: ResumeRecord, with result: AnalysisResult) {
+        resume.original = try? JSONEncoder().encode(result.profile)
+        resume.draft = resume.original
+        resume.analyzedAt = .now
+        resume.status = .analyzed
+        resume.failure = nil
+        resume.engineCode = result.engine.rawValue
+        resume.engineNote = result.status == .available ? nil : result.status.rawValue
+        resume.usedOCR = result.usedOCR
+        resume.fieldCount = result.profile.filledCount
+        save()
+    }
+
+    func failAnalysis(of resume: ResumeRecord, with error: Error) {
+        // A failed second attempt keeps the earlier results.
+        if resume.draft == nil { resume.status = .failed }
+        resume.failure = error.localizedDescription
+        save()
+    }
+
     func save() {
         do {
             try context.save()

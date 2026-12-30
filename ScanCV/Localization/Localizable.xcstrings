@@ -137,6 +137,108 @@
         }
       }
     },
+    "Analyze my CV": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyze my CV"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حلّل سيرتي"
+          }
+        }
+      }
+    },
+    "Apple Intelligence": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence"
+          }
+        }
+      }
+    },
+    "Apple Intelligence doesn't support this CV's language on your device. The standard analyzer was used.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence doesn't support this CV's language on your device. The standard analyzer was used."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يدعم Apple Intelligence لغة هذه السيرة على جهازك، لذلك استُخدم المحلل الأساسي."
+          }
+        }
+      }
+    },
+    "Apple Intelligence is still getting ready. The standard analyzer was used.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence is still getting ready. The standard analyzer was used."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ما زال Apple Intelligence قيد التجهيز، لذلك استُخدم المحلل الأساسي."
+          }
+        }
+      }
+    },
+    "Apple Intelligence is turned off in Settings. The standard analyzer was used.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence is turned off in Settings. The standard analyzer was used."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ميزة Apple Intelligence متوقفة من الإعدادات، لذلك استُخدم المحلل الأساسي."
+          }
+        }
+      }
+    },
+    "Apple Intelligence reads the meaning of your CV, on this device only.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence reads the meaning of your CV, on this device only."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يفهم Apple Intelligence محتوى سيرتك، وعلى هذا الجهاز فقط."
+          }
+        }
+      }
+    },
     "Awards": {
       "extractionState": "manual",
       "localizations": {
@@ -286,6 +388,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "سجل التعديلات"
+          }
+        }
+      }
+    },
+    "Checking details with Apple Intelligence": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking details with Apple Intelligence"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مراجعة التفاصيل باستخدام Apple Intelligence"
           }
         }
       }
@@ -715,6 +834,23 @@
         }
       }
     },
+    "Everything happens on this device.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything happens on this device."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل شيء يتم على هذا الجهاز."
+          }
+        }
+      }
+    },
     "Expiry date": {
       "extractionState": "manual",
       "localizations": {
@@ -745,6 +881,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "اسم الحقل"
+          }
+        }
+      }
+    },
+    "Finding sections, dates and contacts": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finding sections, dates and contacts"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحديد الأقسام والتواريخ وبيانات التواصل"
           }
         }
       }
@@ -1582,6 +1735,23 @@
         }
       }
     },
+    "Reading the file": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading the file"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قراءة الملف"
+          }
+        }
+      }
+    },
     "Responsibilities": {
       "extractionState": "manual",
       "localizations": {
@@ -1718,6 +1888,23 @@
         }
       }
     },
+    "Smart analysis needs iOS 26 or later. The standard analyzer was used.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smart analysis needs iOS 26 or later. The standard analyzer was used."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يحتاج التحليل الذكي إلى iOS 26 أو أحدث، لذلك استُخدم المحلل الأساسي."
+          }
+        }
+      }
+    },
     "Specialization": {
       "extractionState": "manual",
       "localizations": {
@@ -1735,6 +1922,23 @@
         }
       }
     },
+    "Standard analyzer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standard analyzer"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المحلل الأساسي"
+          }
+        }
+      }
+    },
     "Start date": {
       "extractionState": "manual",
       "localizations": {
@@ -1748,6 +1952,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "تاريخ البداية"
+          }
+        }
+      }
+    },
+    "Stop": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إيقاف"
           }
         }
       }
@@ -1854,6 +2075,23 @@
         }
       }
     },
+    "This device doesn't support Apple Intelligence. The standard analyzer was used.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This device doesn't support Apple Intelligence. The standard analyzer was used."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذا الجهاز لا يدعم Apple Intelligence، لذلك استُخدم المحلل الأساسي."
+          }
+        }
+      }
+    },
     "This file can't be read. It may be damaged. Open it in its original app and export it again.": {
       "extractionState": "manual",
       "localizations": {
@@ -1952,6 +2190,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "اضغط مطولاً على أي مهارة لنقلها إلى مجموعة أخرى."
+          }
+        }
+      }
+    },
+    "Try again": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try again"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حاول مرة أخرى"
           }
         }
       }

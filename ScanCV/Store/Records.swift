@@ -28,6 +28,8 @@ final class ResumeRecord {
     var statusCode: String
     var failure: String?
     var engineCode: String?
+    /// Why the smart analysis wasn't used.
+    var engineNote: String?
     var usedOCR = false
     var fieldCount = 0
     /// The analysis exactly as it was produced, kept so edits never hide the original reading.
@@ -50,6 +52,9 @@ final class ResumeRecord {
 
     var kind: DocumentKind? { DocumentKind(rawValue: (fileName as NSString).pathExtension.lowercased()) }
     var fileURL: URL { AppFolders.resumes.appending(path: id.uuidString).appending(path: fileName) }
+
+    var engine: AnalysisEngine { engineCode.flatMap(AnalysisEngine.init) ?? .standard }
+    var smartStatus: SmartAnalysisStatus { engineNote.flatMap(SmartAnalysisStatus.init) ?? .available }
 
     var sizeText: String {
         byteCount.formatted(.byteCount(style: .file).locale(AppLanguage.current.locale))
