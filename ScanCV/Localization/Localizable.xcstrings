@@ -1463,6 +1463,23 @@
         }
       }
     },
+    "Greenhouse": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Greenhouse"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Greenhouse"
+          }
+        }
+      }
+    },
     "Home": {
       "extractionState": "manual",
       "localizations": {
@@ -1612,6 +1629,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "المستوى"
+          }
+        }
+      }
+    },
+    "Lever": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lever"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lever"
           }
         }
       }
@@ -2721,6 +2755,23 @@
         }
       }
     },
+    "Taleo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taleo"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taleo"
+          }
+        }
+      }
+    },
     "Technical skills": {
       "extractionState": "manual",
       "localizations": {
@@ -3176,6 +3227,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "موقع العمل"
+          }
+        }
+      }
+    },
+    "Workday": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workday"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Workday"
           }
         }
       }
