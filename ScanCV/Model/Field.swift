@@ -47,4 +47,15 @@ struct Field: Codable, Hashable, Identifiable {
     }
 
     mutating func confirm() { isConfirmed = true }
+
+    // Two fields are equal when they say the same thing; the id only tracks rows on screen.
+    static func == (lhs: Field, rhs: Field) -> Bool {
+        lhs.value == rhs.value && lhs.confidence == rhs.confidence && lhs.source == rhs.source
+            && lhs.origin == rhs.origin && lhs.isConfirmed == rhs.isConfirmed
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(value)
+        hasher.combine(origin)
+    }
 }
