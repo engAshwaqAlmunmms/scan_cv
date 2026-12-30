@@ -4,6 +4,12 @@
     "Your professional data in one place": {
       "extractionState": "manual",
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your professional data in one place"
+          }
+        },
         "ar": {
           "stringUnit": {
             "state": "translated",
