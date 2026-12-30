@@ -8,6 +8,7 @@ struct RootView: View {
         TabView {
             NavigationStack { HomeView() }.tabItem { Label(tr("Home"), systemImage: "house") }
             NavigationStack { ProfileView() }.tabItem { Label(tr("My profile"), systemImage: "person.text.rectangle") }
+            NavigationStack { ATSView() }.tabItem { Label(tr("Job forms"), systemImage: "list.bullet.rectangle") }
         }
             .alert(tr("Not saved"), isPresented: Binding(get: { store.saveError != nil }, set: { if !$0 { store.saveError = nil } })) {
                 Button(tr("OK")) {}

@@ -10,6 +10,7 @@ final class AppStore {
     private(set) var profileUpdatedAt: Date?
     private(set) var revisions: [ProfileRevision] = []
     private(set) var resumes: [ResumeRecord] = []
+    private var mappings: [ATSSystem: ATSMapping] = [:]
     /// Set when saving fails, and shown to the user.
     var saveError: String?
 
@@ -17,7 +18,7 @@ final class AppStore {
     @ObservationIgnored var context: ModelContext { container.mainContext }
 
     init(inMemory: Bool = false) throws {
-        let schema = Schema([ProfileRecord.self, ProfileRevision.self, ResumeRecord.self])
+        let schema = Schema([ProfileRecord.self, ProfileRevision.self, ResumeRecord.self, MappingRecord.self])
         let configuration: ModelConfiguration
         if inMemory {
             configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
@@ -36,6 +37,9 @@ final class AppStore {
         }
         reloadRevisions()
         reloadResumes()
+        for record in (try? context.fetch(FetchDescriptor<MappingRecord>())) ?? [] {
+            if let saved = try? JSONDecoder().decode(ATSMapping.self, from: record.payload) { mappings[saved.system] = saved }
+        }
     }
 
     private func reloadRevisions() {
@@ -135,6 +139,26 @@ final class AppStore {
             try context.save()
             try? FileManager.default.removeItem(at: folder)
             reloadResumes()
+        } catch {
+            report(error)
+        }
+    }
+
+    // MARK: Job forms
+
+    func mapping(for system: ATSSystem) -> ATSMapping { mappings[system] ?? .standard(for: system) }
+
+    func saveMapping(_ mapping: ATSMapping) {
+        do {
+            let payload = try JSONEncoder().encode(mapping)
+            let code = mapping.system.rawValue
+            if let record = try context.fetch(FetchDescriptor<MappingRecord>(predicate: #Predicate { $0.systemCode == code })).first {
+                record.payload = payload
+            } else {
+                context.insert(MappingRecord(systemCode: code, payload: payload))
+            }
+            try context.save()
+            mappings[mapping.system] = mapping
         } catch {
             report(error)
         }

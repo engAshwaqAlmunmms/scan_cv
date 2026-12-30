@@ -120,6 +120,40 @@
         }
       }
     },
+    "Add a CV on the Home tab. Then your data appears here, ready for job forms.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a CV on the Home tab. Then your data appears here, ready for job forms."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضف سيرتك من الصفحة الرئيسية، وستظهر بياناتك هنا جاهزة لنماذج التقديم."
+          }
+        }
+      }
+    },
+    "Add a field": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a field"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إضافة حقل"
+          }
+        }
+      }
+    },
     "Add to my profile": {
       "extractionState": "manual",
       "localizations": {
@@ -184,6 +218,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "العنوان"
+          }
+        }
+      }
+    },
+    "All skills": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All skills"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل المهارات"
           }
         }
       }
@@ -528,6 +579,23 @@
         }
       }
     },
+    "City and country": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "City and country"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المدينة والدولة"
+          }
+        }
+      }
+    },
     "Company": {
       "extractionState": "manual",
       "localizations": {
@@ -562,6 +630,23 @@
         }
       }
     },
+    "Copied": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copied"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم النسخ"
+          }
+        }
+      }
+    },
     "Copy": {
       "extractionState": "manual",
       "localizations": {
@@ -575,6 +660,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "نسخ"
+          }
+        }
+      }
+    },
+    "Copy as JSON": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy as JSON"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخ بصيغة JSON"
+          }
+        }
+      }
+    },
+    "Copy everything": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy everything"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخ الكل"
+          }
+        }
+      }
+    },
+    "Copy section": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy section"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخ القسم"
           }
         }
       }
@@ -626,6 +762,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "إنشاء ملفي"
+          }
+        }
+      }
+    },
+    "Create your profile first": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create your profile first"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أنشئ ملفك أولاً"
           }
         }
       }
@@ -868,6 +1021,23 @@
         }
       }
     },
+    "Edit fields": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit fields"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعديل الحقول"
+          }
+        }
+      }
+    },
     "Education": {
       "extractionState": "manual",
       "localizations": {
@@ -898,6 +1068,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "البريد الإلكتروني"
+          }
+        }
+      }
+    },
+    "Employers change their forms. These are the common fields, and you can edit them to match.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Employers change their forms. These are the common fields, and you can edit them to match."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعدّل الجهات نماذجها. هذه هي الحقول الشائعة، ويمكنك تعديلها لتطابق النموذج الذي أمامك."
           }
         }
       }
@@ -1038,6 +1225,23 @@
         }
       }
     },
+    "Fill from": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fill from"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُعبّأ من"
+          }
+        }
+      }
+    },
     "Finding sections, dates and contacts": {
       "extractionState": "manual",
       "localizations": {
@@ -1072,6 +1276,23 @@
         }
       }
     },
+    "Fixed answer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fixed answer"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إجابة ثابتة"
+          }
+        }
+      }
+    },
     "Frameworks": {
       "extractionState": "manual",
       "localizations": {
@@ -1085,6 +1306,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "الأطر البرمجية"
+          }
+        }
+      }
+    },
+    "Full job description": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full job description"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "وصف الوظيفة كاملاً"
           }
         }
       }
@@ -1153,6 +1391,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "GitHub"
+          }
+        }
+      }
+    },
+    "Go back to the common fields": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go back to the common fields"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرجوع إلى الحقول الشائعة"
           }
         }
       }
@@ -1272,6 +1527,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "الجهة المانحة"
+          }
+        }
+      }
+    },
+    "Job forms": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Job forms"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نماذج التقديم"
           }
         }
       }
@@ -1548,6 +1820,23 @@
         }
       }
     },
+    "New field": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New field"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حقل جديد"
+          }
+        }
+      }
+    },
     "New information is selected. Anything that would replace saved data stays off until you turn it on.": {
       "extractionState": "manual",
       "localizations": {
@@ -1599,6 +1888,23 @@
         }
       }
     },
+    "No data": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No data"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا توجد بيانات"
+          }
+        }
+      }
+    },
     "No text was found in this file. If it's a scan, try a clearer copy.": {
       "extractionState": "manual",
       "localizations": {
@@ -1629,6 +1935,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "غير موجود"
+          }
+        }
+      }
+    },
+    "Not linked": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not linked"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "غير مرتبط"
           }
         }
       }
@@ -2041,6 +2364,40 @@
         }
       }
     },
+    "Remove your changes to these fields?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove your changes to these fields?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حذف تعديلاتك على هذه الحقول؟"
+          }
+        }
+      }
+    },
+    "Required": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Required"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مطلوب"
+          }
+        }
+      }
+    },
     "Responsibilities": {
       "extractionState": "manual",
       "localizations": {
@@ -2156,6 +2513,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "أظهره في السيرة"
+          }
+        }
+      }
+    },
+    "Show missing fields only: %d": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show missing fields only: %d"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "عرض الحقول الناقصة فقط: %d"
           }
         }
       }
@@ -2309,6 +2683,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "الملخص"
+          }
+        }
+      }
+    },
+    "System": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "النظام"
           }
         }
       }
@@ -2649,6 +3040,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "تحديث ملفي"
+          }
+        }
+      }
+    },
+    "Use this for answers that aren't in your profile, such as notice period. It replaces the linked data.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use this for answers that aren't in your profile, such as notice period. It replaces the linked data."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "استخدمها لإجابات غير موجودة في ملفك، مثل مدة الإشعار. وهي تحل محل البيانات المرتبطة."
           }
         }
       }
