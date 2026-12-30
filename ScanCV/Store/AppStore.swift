@@ -144,6 +144,26 @@ final class AppStore {
         }
     }
 
+    /// Removes every file and record the app holds.
+    func deleteEverything() {
+        do {
+            for record in try context.fetch(FetchDescriptor<ProfileRecord>()) { context.delete(record) }
+            for record in try context.fetch(FetchDescriptor<ProfileRevision>()) { context.delete(record) }
+            for record in try context.fetch(FetchDescriptor<ResumeRecord>()) { context.delete(record) }
+            for record in try context.fetch(FetchDescriptor<MappingRecord>()) { context.delete(record) }
+            try context.save()
+            try? FileManager.default.removeItem(at: AppFolders.resumes)
+            ExportFile.removeAll()
+            profile = MasterProfile()
+            profileUpdatedAt = nil
+            mappings = [:]
+            reloadRevisions()
+            reloadResumes()
+        } catch {
+            report(error)
+        }
+    }
+
     // MARK: Job forms
 
     func mapping(for system: ATSSystem) -> ATSMapping { mappings[system] ?? .standard(for: system) }
