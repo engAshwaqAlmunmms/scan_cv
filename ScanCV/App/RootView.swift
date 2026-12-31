@@ -5,7 +5,10 @@ struct RootView: View {
 
     var body: some View {
         @Bindable var store = store
-        NavigationStack { ProfileView() }
+        TabView {
+            NavigationStack { HomeView() }.tabItem { Label(tr("Home"), systemImage: "house") }
+            NavigationStack { ProfileView() }.tabItem { Label(tr("My profile"), systemImage: "person.text.rectangle") }
+        }
             .alert(tr("Not saved"), isPresented: Binding(get: { store.saveError != nil }, set: { if !$0 { store.saveError = nil } })) {
                 Button(tr("OK")) {}
             } message: {
