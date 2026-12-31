@@ -14,6 +14,13 @@ struct PDFExporter {
     private static let soft = UIColor(red: 0.36, green: 0.41, blue: 0.42, alpha: 1)
     private static let accent = UIColor(red: 0.06, green: 0.42, blue: 0.43, alpha: 1)
 
+    /// Helvetica brings Geeza Pro for Arabic. The system font looks closer to the app, but it draws Arabic dots
+    /// as separate shapes, which breaks copying, searching and reading by job sites.
+    private static func font(_ size: CGFloat, _ weight: UIFont.Weight) -> UIFont {
+        let isBold = weight == .semibold || weight == .bold
+        return UIFont(name: isBold ? "Helvetica-Bold" : "Helvetica", size: size) ?? .systemFont(ofSize: size, weight: weight)
+    }
+
     func data() -> Data {
         let content = NSMutableAttributedString()
         build(into: content)
@@ -150,7 +157,7 @@ struct PDFExporter {
         guard !value.isEmpty else { return }
         let own = direction ?? (value.isMostlyArabic ? .ar : .en)
         var attributes: [NSAttributedString.Key: Any] = [
-            .font: UIFont.systemFont(ofSize: size, weight: weight), .foregroundColor: color, .paragraphStyle: style(own, before: before, after: after)
+            .font: Self.font(size, weight), .foregroundColor: color, .paragraphStyle: style(own, before: before, after: after)
         ]
         if let link, let url = URL(string: link) { attributes[.link] = url }
         if keepsWithNext { attributes[Self.headingKey] = false }
@@ -159,7 +166,7 @@ struct PDFExporter {
 
     private func heading(_ key: String, to text: NSMutableAttributedString) {
         text.append(NSAttributedString(string: language.label(key) + "\n", attributes: [
-            .font: UIFont.systemFont(ofSize: 13, weight: .bold), .foregroundColor: Self.accent,
+            .font: Self.font(13, .bold), .foregroundColor: Self.accent,
             .paragraphStyle: style(language.primary, before: 14, after: 8), Self.headingKey: true
         ]))
     }
@@ -175,15 +182,15 @@ struct PDFExporter {
         for field in fields where !field.isEmpty {
             let paragraph = style(field.value.isMostlyArabic ? .ar : .en, after: 2.5, indent: 12)
             paragraph.tabStops = [NSTextTab(textAlignment: .natural, location: 12)]
-            text.append(NSAttributedString(string: "•\t\(field.value)\n", attributes: [.font: UIFont.systemFont(ofSize: 10.5), .foregroundColor: Self.ink, .paragraphStyle: paragraph]))
+            text.append(NSAttributedString(string: "•\t\(field.value)\n", attributes: [.font: Self.font(10.5, .regular), .foregroundColor: Self.ink, .paragraphStyle: paragraph]))
         }
     }
 
     private func pair(_ key: String, _ value: String, to text: NSMutableAttributedString, isKey: Bool = true) {
         let label = isKey ? language.label(key) : key
         let paragraph = style(label.isMostlyArabic ? .ar : (language.primary), after: 2.5)
-        text.append(NSAttributedString(string: label + ": ", attributes: [.font: UIFont.systemFont(ofSize: 10.5, weight: .semibold), .foregroundColor: Self.soft, .paragraphStyle: paragraph]))
-        text.append(NSAttributedString(string: value + "\n", attributes: [.font: UIFont.systemFont(ofSize: 10.5), .foregroundColor: Self.ink, .paragraphStyle: paragraph]))
+        text.append(NSAttributedString(string: label + ": ", attributes: [.font: Self.font(10.5, .semibold), .foregroundColor: Self.soft, .paragraphStyle: paragraph]))
+        text.append(NSAttributedString(string: value + "\n", attributes: [.font: Self.font(10.5, .regular), .foregroundColor: Self.ink, .paragraphStyle: paragraph]))
     }
 
     private func link(_ address: String, to text: NSMutableAttributedString) {
@@ -195,12 +202,12 @@ struct PDFExporter {
         guard !parts.isEmpty else { return }
         let paragraph = style(language.primary, after: 3)
         for (index, part) in parts.enumerated() {
-            var attributes: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 10), .foregroundColor: Self.soft, .paragraphStyle: paragraph]
+            var attributes: [NSAttributedString.Key: Any] = [.font: Self.font(10, .regular), .foregroundColor: Self.soft, .paragraphStyle: paragraph]
             if index > 0 { text.append(NSAttributedString(string: "   |   ", attributes: attributes)) }
             if let link = part.link, let url = URL(string: link) { attributes[.link] = url }
             text.append(NSAttributedString(string: part.text, attributes: attributes))
         }
-        text.append(NSAttributedString(string: "\n", attributes: [.font: UIFont.systemFont(ofSize: 10), .paragraphStyle: paragraph]))
+        text.append(NSAttributedString(string: "\n", attributes: [.font: Self.font(10, .regular), .paragraphStyle: paragraph]))
     }
 
     // MARK: Pages
@@ -279,7 +286,7 @@ struct PDFExporter {
     private func drawFooter(page: Int, of count: Int) {
         let day = date.formatted(Date.FormatStyle(date: .long, time: .omitted, locale: language.primary.locale))
         let created = "\(language.label("Created")): \(day)"
-        let attributes: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: 8.5), .foregroundColor: Self.soft]
+        let attributes: [NSAttributedString.Key: Any] = [.font: Self.font(8.5, .regular), .foregroundColor: Self.soft]
         let y = Self.page.height - 36, number = "\(page) / \(count)"
         let width = (number as NSString).size(withAttributes: attributes).width, createdWidth = (created as NSString).size(withAttributes: attributes).width
         let isArabic = language.primary == .ar, right = Self.page.width - Self.margins.right
