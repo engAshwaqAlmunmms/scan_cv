@@ -16,30 +16,33 @@ enum TextRecognizer {
         } catch {
             throw DocumentError.ocrFailed
         }
-        let lines = (request.results ?? []).compactMap { observation in
-            observation.topCandidates(1).first.map { TextBox(text: $0.string, frame: observation.boundingBox) }
+        let ratio = CGFloat(image.height) / CGFloat(image.width)
+        let lines = (request.results ?? []).compactMap { observation -> TextBox? in
+            let box = observation.boundingBox
+            let frame = CGRect(x: box.minX, y: box.minY * ratio, width: box.width, height: box.height * ratio)
+            return observation.topCandidates(1).first.map { TextBox(text: $0.string, frame: frame) }
         }
         return ReadingOrder.text(from: lines)
     }
 }
 
-/// A line of text and its place on the page, from 0 to 1 with the origin at the bottom left.
+/// A piece of text and its place on the page. The page is 1 wide and the origin is at the bottom left.
 struct TextBox {
     let text: String
     let frame: CGRect
 }
 
-/// Puts recognized lines in the order a person reads them, including two-column CVs.
+/// Puts pieces of text in the order a person reads them, including two-column CVs.
 enum ReadingOrder {
     static func text(from boxes: [TextBox]) -> String {
         guard !boxes.isEmpty else { return "" }
         let isRightToLeft = boxes.map(\.text).joined().isMostlyArabic
         let sorted = boxes.sorted { $0.frame.midY > $1.frame.midY }
-        guard let gutter = gutter(in: sorted) else { return rows(sorted, isRightToLeft).joined(separator: "\n") }
+        guard let gutter = gutter(in: sorted) else { return rows(sorted).joined(separator: "\n") }
 
         var output: [String] = [], left: [TextBox] = [], right: [TextBox] = []
         func flush() {
-            output += isRightToLeft ? rows(right, true) + rows(left, true) : rows(left, false) + rows(right, false)
+            output += isRightToLeft ? rows(right) + rows(left) : rows(left) + rows(right)
             left = []; right = []
         }
         for box in sorted {
@@ -76,7 +79,7 @@ enum ReadingOrder {
     }
 
     /// Joins pieces that sit on the same line, such as a job title and its dates.
-    private static func rows(_ boxes: [TextBox], _ isRightToLeft: Bool) -> [String] {
+    private static func rows(_ boxes: [TextBox]) -> [String] {
         var rows: [[TextBox]] = []
         for box in boxes {
             if let first = rows.last?.first, abs(first.frame.midY - box.frame.midY) < min(first.frame.height, box.frame.height) * 0.5 {
@@ -85,9 +88,22 @@ enum ReadingOrder {
                 rows.append([box])
             }
         }
-        return rows.map { row in
-            row.sorted { isRightToLeft ? $0.frame.midX > $1.frame.midX : $0.frame.midX < $1.frame.midX }
-                .map(\.text).joined(separator: "\t")
+        return rows.map(join)
+    }
+
+    private static func join(_ row: [TextBox]) -> String {
+        // One Arabic word is enough: numbers and English names inside an Arabic line still follow its direction.
+        let isRightToLeft = row.contains { $0.text.containsArabic }
+        let ordered = row.sorted { isRightToLeft ? $0.frame.midX > $1.frame.midX : $0.frame.midX < $1.frame.midX }
+        var result = "", previous: TextBox?
+        for box in ordered {
+            if let previous {
+                let gap = isRightToLeft ? previous.frame.minX - box.frame.maxX : box.frame.minX - previous.frame.maxX
+                result += gap > box.frame.height * 1.5 ? "\t" : " "
+            }
+            result += box.text.trimmingCharacters(in: .whitespaces)
+            previous = box
         }
+        return result
     }
 }

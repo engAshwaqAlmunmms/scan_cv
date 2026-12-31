@@ -34,7 +34,7 @@ struct FieldRow: View {
                     .textInputAutocapitalization(isTechnical ? .never : .sentences)
                     .autocorrectionDisabled(isTechnical || style == .line)
                     .environment(\.layoutDirection, direction)
-                    .multilineTextAlignment(.leading)
+                    .multilineTextAlignment(direction == AppLanguage.current.layoutDirection ? .leading : .trailing)
                     .accessibilityLabel(label)
                 if label.isEmpty { ConfidenceBadge(field: field) }
             }

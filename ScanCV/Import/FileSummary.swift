@@ -1,20 +1,5 @@
 import SwiftUI
 
-/// Shows an added file and its details before it is analyzed.
-struct ResumePreviewView: View {
-    let resume: ResumeRecord
-
-    var body: some View {
-        VStack(spacing: 0) {
-            FileSummary(resume: resume).padding(16)
-            DocumentPreview(url: resume.fileURL)
-        }
-        .background(Theme.background)
-        .navigationTitle(tr("Your CV"))
-        .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
 struct FileSummary: View {
     let resume: ResumeRecord
 

@@ -17,7 +17,13 @@ struct HomeView: View {
         }
         .background(Theme.background)
         .navigationTitle("Scan CV")
-        .navigationDestination(item: $opened) { ResumePreviewView(resume: $0) }
+        .navigationDestination(item: $opened) { resume in
+            if let profile = resume.draftProfile {
+                Form { ProfileForm(profile: .constant(profile)) }.navigationTitle(tr("Your CV"))
+            } else {
+                AnalysisView(resume: resume)
+            }
+        }
         .onOpenURL { if $0.isFileURL { add($0) } }
         .alert(tr("The file wasn't added"), isPresented: Binding(get: { problem != nil }, set: { if !$0 { problem = nil } })) {
             Button(tr("OK")) {}

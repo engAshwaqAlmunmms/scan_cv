@@ -21,7 +21,7 @@ enum AppLanguage: String, CaseIterable, Codable, Identifiable {
 
     /// Gregorian dates and Latin digits in both languages, as job forms expect.
     var locale: Locale {
-        Locale(identifier: self == .ar ? "ar-u-ca-gregory-nu-latn" : "en-u-ca-gregory-nu-latn")
+        Locale(identifier: self == .ar ? "ar-u-ca-gregory-nu-latn" : "en_US")
     }
 
     fileprivate var bundle: Bundle { Self.bundles[self] ?? .main }
@@ -29,6 +29,13 @@ enum AppLanguage: String, CaseIterable, Codable, Identifiable {
     private static let bundles: [AppLanguage: Bundle] = Dictionary(uniqueKeysWithValues: allCases.compactMap { language in
         Bundle.main.path(forResource: language.rawValue, ofType: "lproj").flatMap(Bundle.init(path:)).map { (language, $0) }
     })
+}
+
+extension View {
+    /// Applies the interface language. Sheets need this too, because they don't inherit the layout direction.
+    func appLanguage(_ language: AppLanguage = .current) -> some View {
+        environment(\.locale, language.locale).environment(\.layoutDirection, language.layoutDirection)
+    }
 }
 
 /// Translates an English key into the interface language, or into `language` when one is given.
