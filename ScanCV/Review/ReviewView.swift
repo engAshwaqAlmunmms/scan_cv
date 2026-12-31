@@ -63,7 +63,7 @@ struct ReviewView: View {
         } message: {
             Text(tr("Your edits to this CV's data will be removed. Your saved profile won't change."))
         }
-        .sheet(isPresented: $showsMerge) { MergeView(incoming: draft, sourceName: resume.fileName) }
+        .sheet(isPresented: $showsMerge) { MergeView(incoming: draft, sourceName: resume.fileName).appLanguage() }
         .onAppear {
             guard !isLoaded else { return }
             draft = resume.draftProfile ?? MasterProfile()
