@@ -150,7 +150,10 @@ enum LineReader {
             let endsSentence = last.text.last.map { ".!?؟:".contains($0) } ?? false
             let startsNewItem = DateParser.find(in: line.text)?.isRange == true || Lexicon.titleStrength(line.text) == .strong || line.text.contains("@")
             let hasContact = last.text.contains("@") || last.text.contains(" | ")
-            let continues = first.isLowercase && first.isASCII && previousLength > 25 && !line.text.contains("://") && !line.text.contains(".com")
+// "iOS Developer" starts with a small letter but isn't the rest of a sentence.
+            let firstWord = line.text.prefix { !$0.isWhitespace }
+            let continues = first.isASCII && first.isLowercase && firstWord == firstWord.lowercased() && !startsNewItem
+                && previousLength > 25 && !line.text.contains("://") && !line.text.contains(".com")
             if !hasContact, continues || (isLong && !endsSentence && !startsNewItem) {
                 result[result.count - 1].text += " " + line.text
             } else {
