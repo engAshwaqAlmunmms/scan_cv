@@ -5,6 +5,7 @@ struct ProfileView: View {
     @Environment(AppStore.self) private var store
     @State private var draft = MasterProfile()
     @State private var showsHistory = false
+    @State private var showsExport = false
 
     var body: some View {
         Form {
@@ -23,6 +24,10 @@ struct ProfileView: View {
                 }
             }
             ToolbarItem(placement: .topBarTrailing) {
+                Button { showsExport = true } label: { Label(tr("Export"), systemImage: "square.and.arrow.up") }
+                    .disabled(store.profile.isEmpty || draft != store.profile)
+            }
+            ToolbarItem(placement: .topBarTrailing) {
                 Button(tr("Save")) { store.updateProfile(cleaned(draft), reason: .edited) }
                     .fontWeight(.semibold)
                     .disabled(draft == store.profile)
@@ -31,6 +36,7 @@ struct ProfileView: View {
         .onAppear { if draft.isEmpty { draft = store.profile } }
         .onChange(of: store.profile) { _, new in draft = new }
         .sheet(isPresented: $showsHistory) { RevisionsView().appLanguage() }
+        .sheet(isPresented: $showsExport) { ExportView(profile: store.profile).appLanguage() }
     }
 
     private func cleaned(_ profile: MasterProfile) -> MasterProfile {

@@ -35,6 +35,23 @@
         }
       }
     },
+    "A clear document to print or send": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A clear document to print or send"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مستند مرتب للطباعة أو الإرسال"
+          }
+        }
+      }
+    },
     "A summary couldn't be written right now. Try again later.": {
       "extractionState": "manual",
       "localizations": {
@@ -443,6 +460,23 @@
         }
       }
     },
+    "Both": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Both"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كلاهما"
+          }
+        }
+      }
+    },
     "Calculated": {
       "extractionState": "manual",
       "localizations": {
@@ -528,6 +562,23 @@
         }
       }
     },
+    "Changes the headings and page direction. Your own text stays as you wrote it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changes the headings and page direction. Your own text stays as you wrote it."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تغيّر العناوين واتجاه الصفحة. أما نصوصك فتبقى كما كتبتها."
+          }
+        }
+      }
+    },
     "Checking details with Apple Intelligence": {
       "extractionState": "manual",
       "localizations": {
@@ -592,6 +643,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "المدينة والدولة"
+          }
+        }
+      }
+    },
+    "Close": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إغلاق"
           }
         }
       }
@@ -677,6 +745,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "نسخ بصيغة JSON"
+          }
+        }
+      }
+    },
+    "Copy as text": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy as text"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "نسخ كنص"
           }
         }
       }
@@ -779,6 +864,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "أنشئ ملفك أولاً"
+          }
+        }
+      }
+    },
+    "Created": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Created"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تاريخ الإنشاء"
           }
         }
       }
@@ -1004,6 +1106,23 @@
         }
       }
     },
+    "Document language": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Document language"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لغة المستند"
+          }
+        }
+      }
+    },
     "Done": {
       "extractionState": "manual",
       "localizations": {
@@ -1017,6 +1136,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "تم"
+          }
+        }
+      }
+    },
+    "Each section becomes its own file.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Each section becomes its own file."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "كل قسم يصبح ملفاً مستقلاً."
           }
         }
       }
@@ -1174,6 +1310,23 @@
         }
       }
     },
+    "Export": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تصدير"
+          }
+        }
+      }
+    },
     "Extracted data": {
       "extractionState": "manual",
       "localizations": {
@@ -1289,6 +1442,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "إجابة ثابتة"
+          }
+        }
+      }
+    },
+    "Format": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Format"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الصيغة"
           }
         }
       }
@@ -1476,6 +1646,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Greenhouse"
+          }
+        }
+      }
+    },
+    "Group": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Group"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المجموعة"
           }
         }
       }
@@ -2092,6 +2279,23 @@
         }
       }
     },
+    "Organized data for other apps": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Organized data for other apps"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "بيانات منظمة لتطبيقات أخرى"
+          }
+        }
+      }
+    },
     "Original CV": {
       "extractionState": "manual",
       "localizations": {
@@ -2207,6 +2411,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "حتى الآن"
+          }
+        }
+      }
+    },
+    "Preview": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "معاينة"
           }
         }
       }
@@ -2517,6 +2738,40 @@
         }
       }
     },
+    "Save to Files": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save to Files"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "حفظ في الملفات"
+          }
+        }
+      }
+    },
+    "Saved": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Saved"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تم الحفظ"
+          }
+        }
+      }
+    },
     "Scan a paper CV": {
       "extractionState": "manual",
       "localizations": {
@@ -2530,6 +2785,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "مسح سيرة ورقية"
+          }
+        }
+      }
+    },
+    "Sections": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sections"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الأقسام"
+          }
+        }
+      }
+    },
+    "Share": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مشاركة"
           }
         }
       }
@@ -2772,6 +3061,23 @@
         }
       }
     },
+    "Tables for Excel and Numbers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tables for Excel and Numbers"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "جداول لبرنامجي Excel وNumbers"
+          }
+        }
+      }
+    },
     "Taleo": {
       "extractionState": "manual",
       "localizations": {
@@ -2836,6 +3142,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "لم يُضَف الملف"
+          }
+        }
+      }
+    },
+    "The file wasn't created": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file wasn't created"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يُنشأ الملف"
           }
         }
       }
