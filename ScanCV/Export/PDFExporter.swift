@@ -1,3 +1,4 @@
+import CoreText
 import UIKit
 
 /// Builds a printable A4 document with real, selectable text and working links.
@@ -9,6 +10,8 @@ struct PDFExporter {
 
     private static let page = CGRect(x: 0, y: 0, width: 595.2, height: 841.8)
     private static let margins = UIEdgeInsets(top: 48, left: 50, bottom: 56, right: 50)
+    /// Not the system link attribute, which forces its own blue underline.
+    private static let linkKey = NSAttributedString.Key("ScanCVLink")
     private static let headingKey = NSAttributedString.Key("ScanCVHeading")
     private static let ink = UIColor(red: 0.10, green: 0.13, blue: 0.14, alpha: 1)
     private static let soft = UIColor(red: 0.36, green: 0.41, blue: 0.42, alpha: 1)
@@ -37,7 +40,7 @@ struct PDFExporter {
                 let glyphs = layout.manager.glyphRange(for: container)
                 let origin = CGPoint(x: Self.margins.left, y: Self.margins.top)
                 drawHeadingRules(layout, container: container, glyphs: glyphs, origin: origin, context: context.cgContext)
-                layout.manager.drawGlyphs(forGlyphRange: glyphs, at: origin)
+                drawLines(layout, glyphs: glyphs, origin: origin, context: context.cgContext)
                 addLinks(layout, container: container, glyphs: glyphs, origin: origin)
                 drawFooter(page: index + 1, of: layout.manager.textContainers.count)
             }
@@ -61,7 +64,7 @@ struct PDFExporter {
             line([person.linkedIn, person.gitHub, person.portfolio, person.website].map { (Field.isolate(shortLink($0.value)), $0.value) }, to: text)
         }
         if sections.contains(.summary) {
-            let facts = [("Current job title", summary.currentTitle), ("Current employer", summary.currentEmployer), ("Years of experience", summary.totalYears),
+            let facts = [("Current job title", summary.currentTitle), ("Current employer", summary.currentEmployer), ("Years of experience", Field(Field.isolate(summary.totalYears.value))),
                          ("Specialization", summary.specialization), ("Professional fields", summary.domains)].filter { !$0.1.isEmpty }
             if !summary.summary.isEmpty || !facts.isEmpty {
                 heading("Professional summary", to: text)
@@ -87,7 +90,7 @@ struct PDFExporter {
             for item in profile.education {
                 let title = [item.degree.value, item.major.value].filter { !$0.isEmpty }.joined(separator: item.degree.value.isMostlyArabic ? "، " : ", ")
                 entryTitle(title, detail: [item.institution.value, item.city.value, item.country.value], period: item.period(in: language.primary), to: text)
-                if !item.gpaText.isEmpty { pair("GPA", item.gpaText, to: text) }
+                if !item.gpaText.isEmpty { pair("GPA", Field.isolate(item.gpaText), to: text) }
                 add(item.notes.value, to: text, after: 4)
             }
         }
@@ -159,7 +162,7 @@ struct PDFExporter {
         var attributes: [NSAttributedString.Key: Any] = [
             .font: Self.font(size, weight), .foregroundColor: color, .paragraphStyle: style(own, before: before, after: after)
         ]
-        if let link, let url = URL(string: link) { attributes[.link] = url }
+        if let link, let url = URL(string: link) { attributes[Self.linkKey] = url }
         if keepsWithNext { attributes[Self.headingKey] = false }
         text.append(NSAttributedString(string: value + "\n", attributes: attributes))
     }
@@ -180,9 +183,12 @@ struct PDFExporter {
 
     private func bullets(_ fields: [Field], to text: NSMutableAttributedString) {
         for field in fields where !field.isEmpty {
-            let paragraph = style(field.value.isMostlyArabic ? .ar : .en, after: 2.5, indent: 12)
+            // The bullet stays on the page's reading edge, whatever language the line is in.
+            let paragraph = style(language.primary, after: 2.5, indent: 12)
+            let isOtherLanguage = field.value.isMostlyArabic != (language.primary == .ar)
+            let value = isOtherLanguage ? "\u{2068}\(field.value.replacingOccurrences(of: "\n", with: " "))\u{2069}" : field.value
             paragraph.tabStops = [NSTextTab(textAlignment: .natural, location: 12)]
-            text.append(NSAttributedString(string: "•\t\(field.value)\n", attributes: [.font: Self.font(10.5, .regular), .foregroundColor: Self.ink, .paragraphStyle: paragraph]))
+            text.append(NSAttributedString(string: "•\t\(value)\n", attributes: [.font: Self.font(10.5, .regular), .foregroundColor: Self.ink, .paragraphStyle: paragraph]))
         }
     }
 
@@ -204,7 +210,7 @@ struct PDFExporter {
         for (index, part) in parts.enumerated() {
             var attributes: [NSAttributedString.Key: Any] = [.font: Self.font(10, .regular), .foregroundColor: Self.soft, .paragraphStyle: paragraph]
             if index > 0 { text.append(NSAttributedString(string: "   |   ", attributes: attributes)) }
-            if let link = part.link, let url = URL(string: link) { attributes[.link] = url }
+            if let link = part.link, let url = URL(string: link) { attributes[Self.linkKey] = url }
             text.append(NSAttributedString(string: part.text, attributes: attributes))
         }
         text.append(NSAttributedString(string: "\n", attributes: [.font: Self.font(10, .regular), .paragraphStyle: paragraph]))
@@ -258,6 +264,20 @@ struct PDFExporter {
         return nil
     }
 
+    /// Draws whole lines with Core Text. NSLayoutManager writes Arabic one word at a time,
+    /// which makes other apps read the words of a line in the wrong order.
+    private func drawLines(_ layout: Layout, glyphs: NSRange, origin: CGPoint, context: CGContext) {
+        layout.manager.enumerateLineFragments(forGlyphRange: glyphs) { rect, used, _, range, _ in
+            let characters = layout.manager.characterRange(forGlyphRange: range, actualGlyphRange: nil)
+            let line = CTLineCreateWithAttributedString(layout.storage.attributedSubstring(from: characters))
+            context.saveGState()
+            context.textMatrix = CGAffineTransform(scaleX: 1, y: -1)
+            context.textPosition = CGPoint(x: origin.x + used.minX, y: origin.y + rect.minY + layout.manager.location(forGlyphAt: range.location).y)
+            CTLineDraw(line, context)
+            context.restoreGState()
+        }
+    }
+
     private func drawHeadingRules(_ layout: Layout, container: NSTextContainer, glyphs: NSRange, origin: CGPoint, context: CGContext) {
         let characters = layout.manager.characterRange(forGlyphRange: glyphs, actualGlyphRange: nil)
         layout.storage.enumerateAttribute(Self.headingKey, in: characters) { value, range, _ in
@@ -266,15 +286,15 @@ struct PDFExporter {
             let frame = layout.manager.lineFragmentUsedRect(forGlyphAt: glyph, effectiveRange: nil)
             context.setStrokeColor(Self.accent.withAlphaComponent(0.35).cgColor)
             context.setLineWidth(0.7)
-            context.move(to: CGPoint(x: origin.x, y: origin.y + frame.maxY - 5))
-            context.addLine(to: CGPoint(x: Self.page.width - Self.margins.right, y: origin.y + frame.maxY - 5))
+            context.move(to: CGPoint(x: origin.x, y: origin.y + frame.maxY + 2))
+            context.addLine(to: CGPoint(x: Self.page.width - Self.margins.right, y: origin.y + frame.maxY + 2))
             context.strokePath()
         }
     }
 
     private func addLinks(_ layout: Layout, container: NSTextContainer, glyphs: NSRange, origin: CGPoint) {
         let characters = layout.manager.characterRange(forGlyphRange: glyphs, actualGlyphRange: nil)
-        layout.storage.enumerateAttribute(.link, in: characters) { value, range, _ in
+        layout.storage.enumerateAttribute(Self.linkKey, in: characters) { value, range, _ in
             guard let url = value as? URL else { return }
             let linked = layout.manager.glyphRange(forCharacterRange: range, actualCharacterRange: nil)
             layout.manager.enumerateEnclosingRects(forGlyphRange: linked, withinSelectedGlyphRange: NSRange(location: NSNotFound, length: 0), in: container) { rect, _ in
