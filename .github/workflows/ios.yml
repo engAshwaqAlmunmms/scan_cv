@@ -1,0 +1,38 @@
+name: iOS
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check translations
+        run: python3 scripts/check_strings.py
+      - name: Pick a simulator
+        run: |
+          xcodebuild -version
+          ID=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; r=sorted((k for k in d if 'iOS' in k and any(x['name'].startswith('iPhone') for x in d[k])), key=lambda k:[int(n) for n in k.split('iOS-')[1].split('-')]); print([x['udid'] for x in d[r[-1]] if x['name'].startswith('iPhone')][0])")
+          echo "SIM=$ID" >> "$GITHUB_ENV"
+      - name: Build and test
+        run: |
+          set -o pipefail
+          xcodebuild test -project ScanCV.xcodeproj -scheme ScanCV -destination "id=$SIM" \
+            -derivedDataPath build -resultBundlePath build/Tests.xcresult CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || {
+              python3 scripts/ci_report.py build.log
+              exit 1
+            }
+          python3 scripts/ci_report.py build.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-log
+          path: build.log
