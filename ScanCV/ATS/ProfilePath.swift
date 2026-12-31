@@ -9,21 +9,23 @@ struct ProfilePath: Hashable, Identifiable {
 
     static let all: [ProfilePath] = {
         func paths<R: Record>(_ type: R.Type, _ section: ProfileSection) -> [ProfilePath] {
-            type.fields.map { .init(id: "\(section.rawValue).\($0.key)", section: section, label: $0.label) }
-                + type.lists.map { .init(id: "\(section.rawValue).\($0.key)", section: section, label: $0.label) }
+            let single = type.fields.map { ProfilePath(id: "\(section.rawValue).\($0.key)", section: section, label: $0.label) }
+            let lists = type.lists.map { ProfilePath(id: "\(section.rawValue).\($0.key)", section: section, label: $0.label) }
+            return single + lists
         }
-        return paths(PersonalInfo.self, .personal)
-            + [.init(id: "personal.location", section: .personal, label: "City and country")]
-            + paths(ProfessionalSummary.self, .summary)
-            + paths(Experience.self, .experience)
-            + [.init(id: "experience.current", section: .experience, label: "I still work here"),
-               .init(id: "experience.duties", section: .experience, label: "Full job description")]
-            + paths(Education.self, .education)
-            + [.init(id: "skills.all", section: .skills, label: "All skills"),
-               .init(id: "skills.languages", section: .skills, label: "Languages")]
-            + paths(Certification.self, .certifications)
-            + paths(Project.self, .projects)
-            + paths(AdditionalInfo.self, .additional)
+        var result = paths(PersonalInfo.self, .personal)
+        result.append(ProfilePath(id: "personal.location", section: .personal, label: "City and country"))
+        result += paths(ProfessionalSummary.self, .summary)
+        result += paths(Experience.self, .experience)
+        result.append(ProfilePath(id: "experience.current", section: .experience, label: "I still work here"))
+        result.append(ProfilePath(id: "experience.duties", section: .experience, label: "Full job description"))
+        result += paths(Education.self, .education)
+        result.append(ProfilePath(id: "skills.all", section: .skills, label: "All skills"))
+        result.append(ProfilePath(id: "skills.languages", section: .skills, label: "Languages"))
+        result += paths(Certification.self, .certifications)
+        result += paths(Project.self, .projects)
+        result += paths(AdditionalInfo.self, .additional)
+        return result
     }()
 
     static func find(_ id: String) -> ProfilePath? { all.first { $0.id == id } }
