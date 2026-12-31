@@ -17,8 +17,7 @@ struct ScanCVApp: App {
                                            description: Text(error.localizedDescription))
                 }
             }
-            .environment(\.locale, language.locale)
-            .environment(\.layoutDirection, language.layoutDirection)
+            .appLanguage(language)
             .id(language)
         }
     }
