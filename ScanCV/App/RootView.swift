@@ -1,10 +1,15 @@
 import SwiftUI
 
 struct RootView: View {
+    @Environment(AppStore.self) private var store
+
     var body: some View {
-        NavigationStack {
-            ContentUnavailableView(tr("Your professional data in one place"), systemImage: "doc.text.viewfinder")
-                .navigationTitle("Scan CV")
-        }
+        @Bindable var store = store
+        NavigationStack { ProfileView() }
+            .alert(tr("Not saved"), isPresented: Binding(get: { store.saveError != nil }, set: { if !$0 { store.saveError = nil } })) {
+                Button(tr("OK")) {}
+            } message: {
+                Text(store.saveError ?? "")
+            }
     }
 }
