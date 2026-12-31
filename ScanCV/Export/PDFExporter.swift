@@ -33,6 +33,8 @@ struct PDFExporter {
     func data() -> Data {
         let content = NSMutableAttributedString()
         build(into: content)
+        // Joined letters such as "لم" copy in the wrong order from some PDF readers.
+        content.addAttribute(.ligature, value: 0, range: NSRange(location: 0, length: content.length))
         let layout = paginate(content)
 
         let format = UIGraphicsPDFRendererFormat()
