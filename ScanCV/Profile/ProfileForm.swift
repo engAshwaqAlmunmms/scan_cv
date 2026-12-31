@@ -7,6 +7,7 @@ struct ProfileForm: View {
     var body: some View {
         RecordSection(section: .personal, record: $profile.personal)
         RecordSection(section: .summary, record: $profile.summary)
+        SummarySuggestion(profile: $profile)
         EntriesSection(entries: $profile.experience)
         EntriesSection(entries: $profile.education)
         SkillsSection(skills: $profile.skills)
@@ -14,6 +15,40 @@ struct ProfileForm: View {
         EntriesSection(entries: $profile.projects)
         AdditionalSection(info: $profile.additional)
         EntriesSection(entries: $profile.custom)
+    }
+}
+
+/// Offers to draft a summary when the CV has none. The draft stays marked until the user confirms it.
+private struct SummarySuggestion: View {
+    @Binding var profile: MasterProfile
+    @State private var isWorking = false
+    @State private var failed = false
+
+    var body: some View {
+        if profile.summary.summary.isEmpty, !profile.experience.isEmpty, SmartAnalysisStatus.current() == .available {
+            Section {
+                Button { Task { await suggest() } } label: {
+                    HStack {
+                        Label(tr("Suggest a summary"), systemImage: "sparkles")
+                        Spacer()
+                        if isWorking { ProgressView() }
+                    }
+                }
+                .disabled(isWorking)
+            } footer: {
+                Text(failed ? tr("A summary couldn't be written right now. Try again later.")
+                    : tr("Written on this device from your data. Check it before you use it."))
+            }
+        }
+    }
+
+    private func suggest() async {
+        #if canImport(FoundationModels)
+        guard #available(iOS 26.0, *) else { return }
+        isWorking = true
+        defer { isWorking = false }
+        do { profile.summary.summary = try await SummaryWriter.suggest(for: profile) } catch { failed = true }
+        #endif
     }
 }
 

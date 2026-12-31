@@ -18,6 +18,40 @@
         }
       }
     },
+    "%d need your review. They are marked in amber.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d need your review. They are marked in amber."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "للمراجعة: %d. ستجدها مميزة باللون الكهرماني."
+          }
+        }
+      }
+    },
+    "A summary couldn't be written right now. Try again later.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A summary couldn't be written right now. Try again later."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تعذّرت كتابة الملخص الآن. حاول لاحقاً."
+          }
+        }
+      }
+    },
     "AI suggestion": {
       "extractionState": "manual",
       "localizations": {
@@ -86,6 +120,23 @@
         }
       }
     },
+    "Add to my profile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to my profile"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "أضفها إلى ملفي"
+          }
+        }
+      }
+    },
     "Add your CV": {
       "extractionState": "manual",
       "localizations": {
@@ -133,6 +184,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "العنوان"
+          }
+        }
+      }
+    },
+    "Analyze again": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyze again"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إعادة التحليل"
           }
         }
       }
@@ -218,6 +286,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "ميزة Apple Intelligence متوقفة من الإعدادات، لذلك استُخدم المحلل الأساسي."
+          }
+        }
+      }
+    },
+    "Apple Intelligence read part of this CV. The standard analyzer read the rest.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple Intelligence read part of this CV. The standard analyzer read the rest."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "قرأ Apple Intelligence جزءاً من السيرة، وقرأ المحلل الأساسي الباقي."
           }
         }
       }
@@ -528,6 +613,23 @@
         }
       }
     },
+    "Create my profile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create my profile"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "إنشاء ملفي"
+          }
+        }
+      }
+    },
     "Credential ID": {
       "extractionState": "manual",
       "localizations": {
@@ -715,6 +817,23 @@
         }
       }
     },
+    "Differs from your profile: %d": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Differs from your profile: %d"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يختلف عن ملفك: %d"
+          }
+        }
+      }
+    },
     "Discard": {
       "extractionState": "manual",
       "localizations": {
@@ -868,6 +987,23 @@
         }
       }
     },
+    "Extracted data": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extracted data"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البيانات"
+          }
+        }
+      }
+    },
     "Field name": {
       "extractionState": "manual",
       "localizations": {
@@ -881,6 +1017,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "اسم الحقل"
+          }
+        }
+      }
+    },
+    "Fields found: %d": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fields found: %d"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحقول المستخرجة: %d"
           }
         }
       }
@@ -1000,6 +1153,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "GitHub"
+          }
+        }
+      }
+    },
+    "Go back to the original reading?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go back to the original reading?"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الرجوع إلى القراءة الأصلية؟"
           }
         }
       }
@@ -1310,6 +1480,23 @@
         }
       }
     },
+    "More": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المزيد"
+          }
+        }
+      }
+    },
     "Move to": {
       "extractionState": "manual",
       "localizations": {
@@ -1357,6 +1544,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "يحتاج مراجعة"
+          }
+        }
+      }
+    },
+    "New information is selected. Anything that would replace saved data stays off until you turn it on.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New information is selected. Anything that would replace saved data stays off until you turn it on."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "المعلومات الجديدة محددة. أما ما يستبدل بياناتك المحفوظة فلن يُطبّق إلا إذا فعّلته."
+          }
+        }
+      }
+    },
+    "New: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New: %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الجديد: %@"
           }
         }
       }
@@ -1446,6 +1667,40 @@
         }
       }
     },
+    "Nothing needs review.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing needs review."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا شيء يحتاج مراجعة."
+          }
+        }
+      }
+    },
+    "Now: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Now: %@"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "الحالي: %@"
+          }
+        }
+      }
+    },
     "OK": {
       "extractionState": "manual",
       "localizations": {
@@ -1459,6 +1714,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "حسناً"
+          }
+        }
+      }
+    },
+    "Original CV": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Original CV"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "السيرة الأصلية"
           }
         }
       }
@@ -1735,6 +2007,23 @@
         }
       }
     },
+    "Read with Apple Intelligence on this device.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read with Apple Intelligence on this device."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تمت القراءة باستخدام Apple Intelligence على هذا الجهاز."
+          }
+        }
+      }
+    },
     "Reading the file": {
       "extractionState": "manual",
       "localizations": {
@@ -1782,6 +2071,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "استعادة"
+          }
+        }
+      }
+    },
+    "Review your data": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review your data"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "راجع بياناتك"
           }
         }
       }
@@ -1973,6 +2279,23 @@
         }
       }
     },
+    "Suggest a summary": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suggest a summary"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "اقترح ملخصاً"
+          }
+        }
+      }
+    },
     "Summary": {
       "extractionState": "manual",
       "localizations": {
@@ -2071,6 +2394,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "تعذّرت قراءة الصفحات الممسوحة على هذا الجهاز. جرّب نسخة أوضح أو ملفاً نصياً."
+          }
+        }
+      }
+    },
+    "This CV has nothing new to add.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This CV has nothing new to add."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لا يوجد في هذه السيرة ما يُضاف إلى ملفك."
+          }
+        }
+      }
+    },
+    "This CV is a scan, so check numbers and dates carefully.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This CV is a scan, so check numbers and dates carefully."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "هذه السيرة ممسوحة ضوئياً، فتأكد من الأرقام والتواريخ."
+          }
+        }
+      }
+    },
+    "This becomes your main profile. You can turn off anything you don't want to save.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This becomes your main profile. You can turn off anything you don't want to save."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستصبح هذه البيانات ملفك الأساسي. أوقف أي شيء لا تريد حفظه."
           }
         }
       }
@@ -2211,6 +2585,23 @@
         }
       }
     },
+    "Undo all my edits": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo all my edits"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "التراجع عن كل تعديلاتي"
+          }
+        }
+      }
+    },
     "University or school": {
       "extractionState": "manual",
       "localizations": {
@@ -2245,6 +2636,23 @@
         }
       }
     },
+    "Update my profile": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update my profile"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "تحديث ملفي"
+          }
+        }
+      }
+    },
     "Value": {
       "extractionState": "manual",
       "localizations": {
@@ -2275,6 +2683,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "رابط التحقق"
+          }
+        }
+      }
+    },
+    "View": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "View"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "العرض"
           }
         }
       }
@@ -2364,6 +2789,23 @@
         }
       }
     },
+    "Written on this device from your data. Check it before you use it.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Written on this device from your data. Check it before you use it."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "يُكتب على جهازك من بياناتك. راجعه قبل استخدامه."
+          }
+        }
+      }
+    },
     "Years of experience": {
       "extractionState": "manual",
       "localizations": {
@@ -2432,6 +2874,23 @@
         }
       }
     },
+    "Your edits to this CV's data will be removed. Your saved profile won't change.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your edits to this CV's data will be removed. Your saved profile won't change."
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ستُحذف تعديلاتك على بيانات هذه السيرة، ولن يتغير ملفك المحفوظ."
+          }
+        }
+      }
+    },
     "Your own fields": {
       "extractionState": "manual",
       "localizations": {
@@ -2445,6 +2904,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "حقولك الخاصة"
+          }
+        }
+      }
+    },
+    "Your profile is up to date": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your profile is up to date"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ملفك محدّث"
           }
         }
       }
