@@ -96,3 +96,15 @@ final class ProfileRevision {
         }
     }
 }
+
+/// The user's edited version of a job form.
+@Model
+final class MappingRecord {
+    @Attribute(.unique) var systemCode: String
+    var payload: Data
+
+    init(systemCode: String, payload: Data) {
+        self.systemCode = systemCode
+        self.payload = payload
+    }
+}
