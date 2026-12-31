@@ -78,7 +78,7 @@ struct ATSView: View {
                 } label: { Label(tr("More"), systemImage: "ellipsis.circle") }
             }
         }
-        .sheet(isPresented: $showsEditor) { ATSMappingEditor(mapping: mapping) }
+        .sheet(isPresented: $showsEditor) { ATSMappingEditor(mapping: mapping).appLanguage() }
     }
 
     private func copy(_ text: String, id: String) {
