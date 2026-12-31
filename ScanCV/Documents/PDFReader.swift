@@ -12,7 +12,7 @@ enum PDFReader {
         for index in 0..<document.pageCount {
             try Task.checkCancellation()
             guard let page = document.page(at: index) else { continue }
-            let text = page.string ?? ""
+            let text = PDFPageText.read(page)
             if hasReadableText(text) {
                 pages.append(text)
             } else {
