@@ -40,7 +40,7 @@ struct ProfileView: View {
         .onChange(of: store.profile) { _, new in draft = new }
 <<<<<<< HEAD
         .sheet(isPresented: $showsHistory) { RevisionsView() }
-        .sheet(isPresented: $showsExport) { ExportView(profile: store.profile) }
+        .sheet(isPresented: $showsExport) { ExportView(profile: store.profile).appLanguage() }
 =======
         .sheet(isPresented: $showsHistory) { RevisionsView().appLanguage() }
 >>>>>>> feature/ats-mapping
