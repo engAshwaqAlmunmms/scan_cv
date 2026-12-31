@@ -30,7 +30,7 @@ struct ProfileView: View {
         }
         .onAppear { if draft.isEmpty { draft = store.profile } }
         .onChange(of: store.profile) { _, new in draft = new }
-        .sheet(isPresented: $showsHistory) { RevisionsView() }
+        .sheet(isPresented: $showsHistory) { RevisionsView().appLanguage() }
     }
 
     private func cleaned(_ profile: MasterProfile) -> MasterProfile {
