@@ -34,8 +34,8 @@ struct HomeView: View {
             }
         }
         .navigationDestination(item: $opened) { ResumeDetailView(resume: $0) }
-        .sheet(item: $exportFormat) { ExportView(profile: store.profile, format: $0) }
-        .sheet(isPresented: $showsSettings) { SettingsView() }
+        .sheet(item: $exportFormat) { ExportView(profile: store.profile, format: $0).appLanguage() }
+        .sheet(isPresented: $showsSettings) { SettingsView().appLanguage() }
         .onChange(of: incomingFile, initial: true) { _, file in
             guard let file else { return }
             incomingFile = nil
