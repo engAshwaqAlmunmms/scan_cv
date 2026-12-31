@@ -35,12 +35,8 @@ struct ProfileView: View {
         }
         .onAppear { if draft.isEmpty { draft = store.profile } }
         .onChange(of: store.profile) { _, new in draft = new }
-<<<<<<< HEAD
-        .sheet(isPresented: $showsHistory) { RevisionsView() }
-        .sheet(isPresented: $showsExport) { ExportView(profile: store.profile).appLanguage() }
-=======
         .sheet(isPresented: $showsHistory) { RevisionsView().appLanguage() }
->>>>>>> feature/ats-mapping
+        .sheet(isPresented: $showsExport) { ExportView(profile: store.profile).appLanguage() }
     }
 
     private func cleaned(_ profile: MasterProfile) -> MasterProfile {
