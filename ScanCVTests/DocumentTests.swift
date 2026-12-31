@@ -71,6 +71,15 @@ final class DocumentTests: XCTestCase {
         XCTAssertEqual(lines, ["Header across the page"] + (0..<8).map { "L\($0)" } + (0..<8).map { "R\($0)" })
     }
 
+    func testMixedArabicLinesReadInOrder() async throws {
+        let text = try await DocumentReader.read(fixture("arabic.pdf")).text.latinDigits
+        for expected in ["مديرة مشاريع بخبرة 8 سنوات", "يناير 2020 - حتى الآن", "مارس 2016 - ديسمبر 2019", "المعدل: 4.5 من 5", "الجوال: 0500000000"] {
+            XCTAssertTrue(text.contains(expected), "Missing \(expected) in:\n\(text)")
+        }
+        XCTAssertEqual(PDFPageText.reversedRuns("- حتى الآن 2020"), "2020 - حتى الآن")
+        XCTAssertEqual(PDFPageText.separateDates("Nakheel DigitalMar 2021"), "Nakheel Digital\tMar 2021")
+    }
+
     @MainActor
     func testImportKeepsAPrivateCopyAndDeleteRemovesIt() throws {
         let store = try AppStore(inMemory: true)
