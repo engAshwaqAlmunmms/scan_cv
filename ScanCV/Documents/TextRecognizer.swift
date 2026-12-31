@@ -59,14 +59,20 @@ enum ReadingOrder {
     /// Finds an empty vertical strip with plenty of text on both sides.
     private static func gutter(in boxes: [TextBox]) -> CGFloat? {
         guard boxes.count >= 12 else { return nil }
-        let candidates = stride(from: 0.25, through: 0.75, by: 0.01).map { CGFloat($0) }.map { x in
-            (x: x, crossing: boxes.filter { $0.frame.minX < x && $0.frame.maxX > x }.count,
-             left: boxes.filter { $0.frame.maxX <= x }.count, right: boxes.filter { $0.frame.minX >= x }.count)
+        var best: [CGFloat] = [], fewest = Int.max
+        for step in 25...75 {
+            let x = CGFloat(step) / 100
+            let left = boxes.filter { $0.frame.maxX <= x }.count
+            let right = boxes.filter { $0.frame.minX >= x }.count
+            let crossing = boxes.count - left - right
+            guard crossing * 6 <= boxes.count, left * 4 >= boxes.count, right * 4 >= boxes.count else { continue }
+            if crossing < fewest {
+                fewest = crossing
+                best = []
+            }
+            if crossing == fewest { best.append(x) }
         }
-        let good = candidates.filter { $0.crossing * 6 <= boxes.count && $0.left * 4 >= boxes.count && $0.right * 4 >= boxes.count }
-        guard let fewest = good.map(\.crossing).min() else { return nil }
-        let best = good.filter { $0.crossing == fewest }
-        return best[best.count / 2].x
+        return best.isEmpty ? nil : best[best.count / 2]
     }
 
     /// Joins pieces that sit on the same line, such as a job title and its dates.
