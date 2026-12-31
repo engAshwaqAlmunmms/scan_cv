@@ -93,6 +93,27 @@ final class DocumentTests: XCTestCase {
     }
 }
 
+extension DocumentTests {
+    @MainActor
+    func testDeleteEverythingLeavesNothingBehind() async throws {
+        let store = try AppStore(inMemory: true)
+        let resume = try store.importResume(from: fixture("english.pdf"))
+        let url = resume.fileURL
+        let result = try await ResumeAnalyzer.analyze(url)
+        store.finishAnalysis(of: resume, with: result)
+        XCTAssertEqual(resume.status, .analyzed)
+        XCTAssertGreaterThan(resume.fieldCount, 30)
+        store.updateProfile(result.profile, reason: .merged)
+        store.saveMapping(.standard(for: .lever))
+
+        store.deleteEverything()
+        XCTAssertTrue(store.profile.isEmpty)
+        XCTAssertTrue(store.resumes.isEmpty)
+        XCTAssertTrue(store.revisions.isEmpty)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: url.path))
+    }
+}
+
 extension XCTestCase {
     func fixture(_ name: String) -> URL {
         let bundle = Bundle(for: DocumentTests.self)
