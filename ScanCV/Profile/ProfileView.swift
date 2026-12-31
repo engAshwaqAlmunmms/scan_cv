@@ -34,6 +34,9 @@ struct ProfileView: View {
             }
         }
         .onAppear { if draft.isEmpty { draft = store.profile } }
+        #if DEBUG
+        .onAppear { if DemoLaunch.screen == "export", !store.profile.isEmpty { showsExport = true } }
+        #endif
         .onChange(of: store.profile) { _, new in draft = new }
         .sheet(isPresented: $showsHistory) { RevisionsView().appLanguage() }
         .sheet(isPresented: $showsExport) { ExportView(profile: store.profile).appLanguage() }
