@@ -35,7 +35,7 @@ struct HistoryView: View {
             }
         }
         .navigationTitle(tr("Your CVs"))
-        .sheet(item: $exported) { ExportView(profile: $0.profile) }
+        .sheet(item: $exported) { ExportView(profile: $0.profile).appLanguage() }
         .confirmationDialog(tr("Delete this CV?"), isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
                             titleVisibility: .visible, presenting: deleting) { resume in
             Button(tr("Delete"), role: .destructive) { store.delete(resume) }
