@@ -31,15 +31,23 @@ extension String {
         return result
     }
 
+    var containsArabic: Bool { unicodeScalars.contains(where: \.isArabicLetter) }
+
     var isMostlyArabic: Bool {
         var arabic = 0, other = 0
         for scalar in unicodeScalars where scalar.properties.isAlphabetic {
-            if (0x600...0x6FF).contains(scalar.value) || (0x750...0x77F).contains(scalar.value) || (0xFB50...0xFEFC).contains(scalar.value) {
+            if scalar.isArabicLetter {
                 arabic += 1
             } else {
                 other += 1
             }
         }
         return arabic > other
+    }
+}
+
+extension Unicode.Scalar {
+    var isArabicLetter: Bool {
+        properties.isAlphabetic && ((0x600...0x6FF).contains(value) || (0x750...0x77F).contains(value) || (0xFB50...0xFEFC).contains(value))
     }
 }
