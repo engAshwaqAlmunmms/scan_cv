@@ -17,11 +17,17 @@ struct PDFExporter {
     private static let soft = UIColor(red: 0.36, green: 0.41, blue: 0.42, alpha: 1)
     private static let accent = UIColor(red: 0.06, green: 0.42, blue: 0.43, alpha: 1)
 
-    /// Helvetica brings Geeza Pro for Arabic. The system font looks closer to the app, but it draws Arabic dots
-    /// as separate shapes, which breaks copying, searching and reading by job sites.
+    /// Helvetica for Latin text and Damascus for Arabic. The system font draws Arabic dots as separate shapes, and
+    /// Geeza Pro joins some letters into one shape. Both break copying, searching and reading by job sites.
     private static func font(_ size: CGFloat, _ weight: UIFont.Weight) -> UIFont {
         let isBold = weight == .semibold || weight == .bold
-        return UIFont(name: isBold ? "Helvetica-Bold" : "Helvetica", size: size) ?? .systemFont(ofSize: size, weight: weight)
+        let arabic = UIFontDescriptor(name: isBold ? "DamascusBold" : "Damascus", size: size)
+        let descriptor = UIFontDescriptor(name: isBold ? "Helvetica-Bold" : "Helvetica", size: size).addingAttributes([.cascadeList: [arabic]])
+        return UIFont(descriptor: descriptor, size: size)
+    }
+
+    private static func list(_ values: [String]) -> String {
+        values.joined(separator: values.joined().isMostlyArabic ? "، " : ", ")
     }
 
     func data() -> Data {
@@ -82,7 +88,7 @@ struct PDFExporter {
                     add(language.label("Achievements"), to: text, size: 10, weight: .semibold, color: Self.soft, before: 3, after: 2, direction: language.primary, keepsWithNext: true)
                     bullets(job.achievements, to: text)
                 }
-                if !job.technologies.isEmpty { pair("Technologies", job.technologies.map(\.value).joined(separator: ", "), to: text) }
+                if !job.technologies.isEmpty { pair("Technologies", Self.list(job.technologies.map(\.value)), to: text) }
             }
         }
         if show(.education) {
@@ -98,7 +104,7 @@ struct PDFExporter {
             heading("Skills", to: text)
             for category in SkillCategory.allCases {
                 let items = profile.skills.filter { $0.category == category }
-                if !items.isEmpty { pair(category.titleKey, items.map(\.text).joined(separator: ", "), to: text) }
+                if !items.isEmpty { pair(category.titleKey, Self.list(items.map(\.text)), to: text) }
             }
         }
         if show(.certifications) {
@@ -115,7 +121,7 @@ struct PDFExporter {
             for item in profile.projects {
                 entryTitle(item.name.value, detail: [item.role.value], period: PartialDate.display(item.date.value, in: language.primary), to: text)
                 add(item.details.value, to: text, after: 4)
-                if !item.technologies.isEmpty { pair("Technologies", item.technologies.map(\.value).joined(separator: ", "), to: text) }
+                if !item.technologies.isEmpty { pair("Technologies", Self.list(item.technologies.map(\.value)), to: text) }
                 link(item.url.value, to: text)
             }
         }
